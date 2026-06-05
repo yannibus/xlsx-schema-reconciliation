@@ -1,0 +1,101 @@
+<template>
+  <lightning-card title="Supplier Reconciliation" icon-name="custom:custom17">
+    <div class="slds-p-horizontal_medium">
+      <lightning-input
+        label="Supplier name"
+        placeholder="e.g. ACME Supplies"
+        value={supplierName}
+        onchange={handleSupplierChange}
+        required
+      ></lightning-input>
+    </div>
+
+    <div class="slds-p-around_medium">
+      <div
+        class={dropzoneClass}
+        ondragover={handleDragOver}
+        ondragleave={handleDragLeave}
+        ondrop={handleDrop}
+      >
+        <lightning-icon
+          icon-name="utility:upload"
+          size="large"
+        ></lightning-icon>
+        <p class="slds-text-heading_small slds-m-top_x-small">
+          Drop XLS/XLSX files here, or
+        </p>
+        <input
+          type="file"
+          multiple
+          accept=".xls,.xlsx"
+          onchange={handleFilePicker}
+        />
+        <p class="slds-text-body_small slds-m-top_x-small">
+          Max 10 files, 10 MB each. Multiple sheets per file are supported.
+        </p>
+      </div>
+    </div>
+
+    <template if:true={hasFiles}>
+      <div class="slds-p-horizontal_medium">
+        <h2 class="slds-text-heading_small slds-m-bottom_small">
+          Detected sheets
+        </h2>
+        <template for:each={files} for:item="f" for:index="fi">
+          <div key={f.filename} class="slds-box slds-m-bottom_small">
+            <div class="slds-grid slds-grid_align-spread">
+              <strong>{f.filename}</strong>
+              <lightning-button-icon
+                icon-name="utility:close"
+                variant="bare"
+                data-file-idx={fi}
+                onclick={handleRemoveFile}
+              ></lightning-button-icon>
+            </div>
+            <table class="slds-table slds-table_bordered slds-m-top_x-small">
+              <thead>
+                <tr>
+                  <th>Keep</th>
+                  <th>Sheet</th>
+                  <th>Rows</th>
+                  <th>Columns</th>
+                </tr>
+              </thead>
+              <tbody>
+                <template for:each={f.sheets} for:item="s" for:index="si">
+                  <tr key={s.name}>
+                    <td>
+                      <input
+                        type="checkbox"
+                        checked={s.kept}
+                        data-file-idx={fi}
+                        data-sheet-idx={si}
+                        onchange={handleSheetToggle}
+                      />
+                    </td>
+                    <td>{s.name}</td>
+                    <td>{s.rows}</td>
+                    <td>{s.cols}</td>
+                  </tr>
+                </template>
+              </tbody>
+            </table>
+          </div>
+        </template>
+      </div>
+
+      <div class="slds-p-around_medium slds-grid slds-grid_align-end">
+        <lightning-button
+          variant="brand"
+          label="Create reconciliation"
+          disabled={createDisabled}
+          onclick={handleCreate}
+        ></lightning-button>
+      </div>
+    </template>
+
+    <template if:true={uploading}>
+      <lightning-spinner alternative-text="Uploading..."></lightning-spinner>
+    </template>
+  </lightning-card>
+</template>

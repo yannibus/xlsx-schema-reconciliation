@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>MappingJson__c</fullName>
+    <description
+  >JSON schema map produced by AgenticDoc_ReconcileSchema prompt. Drives client-side row transformation.</description>
+    <label>Mapping JSON</label>
+    <length>131072</length>
+    <type>LongTextArea</type>
+    <visibleLines>20</visibleLines>
+</CustomField>

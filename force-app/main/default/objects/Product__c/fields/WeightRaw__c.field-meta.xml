@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>WeightRaw__c</fullName>
+    <description
+  >Original weight value as it appeared in the supplier sheet (e.g. "5L", "1500g").</description>
+    <label>Weight (raw)</label>
+    <length>40</length>
+    <type>Text</type>
+</CustomField>

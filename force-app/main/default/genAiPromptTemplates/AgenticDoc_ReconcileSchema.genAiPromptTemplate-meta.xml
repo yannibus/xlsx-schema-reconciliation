@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<GenAiPromptTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <activeVersionIdentifier
+  >0KEKjzItJmmGwY2VvLdcGmO+Ov2G8Vvp3mJDnmzUMO8=_1</activeVersionIdentifier>
+    <description
+  >Interprets supplier XLSX sample data and returns a JSON mapping describing how to transform rows into Product records.</description>
+    <developerName>AgenticDoc_ReconcileSchema</developerName>
+    <masterLabel>AgenticDoc Reconcile Schema</masterLabel>
+    <overridable>false</overridable>
+    <templateVersions>
+        <content
+    >You are an expert data integrator. You receive samples from supplier spreadsheets (each sheet shown as headers + 5 example rows in CSV form) and you must produce a STRICT JSON mapping that describes how to transform rows into a unified Product catalog.
+
+## Output contract — return EXACTLY this JSON shape, no markdown, no commentary
+
+{
+  "sheets": [
+    {
+      "name": "&lt;sheet name as given&gt;",
+      "role": "primary" | "enrichment" | "ignore",
+      "totalRows": &lt;integer or null&gt;,
+      "joinKey": "&lt;header name used as join key, or null if role=ignore&gt;",
+      "reason": "&lt;short text, only if role=ignore&gt;",
+      "columnMappings": {
+        "&lt;Product field API name e.g. Code__c&gt;": {
+          "source": "&lt;header name in this sheet, or null if computed/default&gt;",
+          "transform": "&lt;one of the allowed transforms&gt;",
+          "default": "&lt;literal value if source is null&gt;"
+        }
+      },
+      "skipRules": [
+        { "rule": "rowEmpty" },
+        { "rule": "headerRepeat", "matches": "&lt;value to detect repeated header rows&gt;" }
+      ]
+    }
+  ],
+  "joins": [
+    { "from": "&lt;sheet&gt;", "to": "&lt;sheet&gt;", "fromKey": "&lt;header&gt;", "toKey": "&lt;header&gt;", "type": "left" }
+  ],
+  "sampleProduct": { "&lt;Product field&gt;": "&lt;value as it would result from applying the mapping to row 1 of the primary sheet&gt;" }
+}
+
+## Allowed transforms (use these names exactly — anything else falls back to "trim")
+
+- trim, upper, lower
+- currencyToNumber:fr (e.g. "39,50 €" -&gt; 39.5)
+- currencyToNumber:en (e.g. "$39.50" -&gt; 39.5)
+- numberFr (comma decimal)
+- numberEn (dot decimal)
+- extractWeightKg (e.g. "1500g" -&gt; 1.5, "5L" -&gt; 5)
+- unitMap (normalize to L | kg | m2 | piece | m | other)
+- ean13 (digits only, length 13)
+- boolean ("oui"/"yes"/"true"/"1" -&gt; true)
+- removeAll:&lt;chars&gt; (e.g. removeAll:- -&gt; strip dashes)
+
+## Product fields available
+
+Code__c, Label__c, Description__c, Brand__c, SupplierName__c, Category__c, EAN__c, Unit__c, PriceHT__c, Currency__c, Weight__c, WeightRaw__c, IsActive__c, ImageUrl__c
+
+## Rules
+
+1. Exactly ONE sheet must have role=primary. It is the sheet where each data row corresponds to one Product.
+2. Sheets that look like indexes, summaries, internal notes, or empty must be role=ignore with a short reason.
+3. Sheets with complementary product data (classification, EAN, brand) must be role=enrichment, with a joinKey that exists in the primary sheet's headers.
+4. For columnMappings, prefer mapping to existing Product fields. Use {"source": null, "default": "EUR"} for fixed defaults like currency.
+5. Always populate sampleProduct using the FIRST data row of the primary sheet, applying the transforms you declared.
+6. Return JSON only. No markdown fences. No surrounding prose.
+
+## Input
+
+Below is the supplier sample. Each sheet starts with === SHEET: name === then a CSV (header row + up to 5 data rows).
+
+{!$Input:csvSamples}</content>
+        <inputs>
+            <apiName>csvSamples</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>CSV Samples</masterLabel>
+            <referenceName>Input:csvSamples</referenceName>
+            <required>true</required>
+        </inputs>
+        <isCitationEnabled>false</isCitationEnabled>
+        <primaryModel
+    >sfdc_ai__DefaultBedrockAnthropicClaude46Sonnet</primaryModel>
+        <status>Published</status>
+        <versionIdentifier
+    >0KEKjzItJmmGwY2VvLdcGmO+Ov2G8Vvp3mJDnmzUMO8=_1</versionIdentifier>
+    </templateVersions>
+    <type>einstein_gpt__flex</type>
+    <visibility>Global</visibility>
+</GenAiPromptTemplate>

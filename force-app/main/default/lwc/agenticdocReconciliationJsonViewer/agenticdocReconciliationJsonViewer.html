@@ -1,0 +1,48 @@
+<template>
+  <lightning-card title="Schema-driven reconciliation" icon-name="utility:einstein">
+    <template if:true={hasMapping}>
+      <lightning-tabset>
+        <lightning-tab label="Mapping">
+          <pre class="json-pre slds-box slds-p-around_small">{prettyMapping}</pre>
+        </lightning-tab>
+        <lightning-tab label="Sample product">
+          <pre class="json-pre slds-box slds-p-around_small">{prettySample}</pre>
+        </lightning-tab>
+      </lightning-tabset>
+    </template>
+
+    <template if:false={hasMapping}>
+      <div class="slds-p-around_medium slds-text-color_weak">
+        <p>No mapping yet. Click <strong>Analyze schema</strong> to start.</p>
+      </div>
+    </template>
+
+    <template if:true={isProcessing}>
+      <div class="slds-p-around_medium">
+        <lightning-progress-bar value={progressPercent} size="large"></lightning-progress-bar>
+        <p class="slds-m-top_x-small">{progressLabel}</p>
+      </div>
+    </template>
+
+    <div slot="actions" class="slds-grid slds-grid_align-end slds-gutters_x-small">
+      <template if:true={canAnalyze}>
+        <lightning-button
+          label="Analyze schema"
+          variant="brand"
+          icon-name="utility:einstein"
+          onclick={handleAnalyze}
+          disabled={isBusy}
+        ></lightning-button>
+      </template>
+      <template if:true={canProcess}>
+        <lightning-button
+          label="Process products"
+          variant="success"
+          icon-name="utility:product_required"
+          onclick={handleProcess}
+          disabled={isBusy}
+        ></lightning-button>
+      </template>
+    </div>
+  </lightning-card>
+</template>

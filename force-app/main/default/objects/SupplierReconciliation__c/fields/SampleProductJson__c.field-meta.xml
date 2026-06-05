@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SampleProductJson__c</fullName>
+    <description
+  >Preview of the first primary-sheet row transformed via the mapping. Sanity check before batch processing.</description>
+    <label>Sample Product JSON</label>
+    <length>32768</length>
+    <type>LongTextArea</type>
+    <visibleLines>15</visibleLines>
+</CustomField>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Weight__c</fullName>
+    <description
+  >Weight in kg, normalized by extractWeightKg transform.</description>
+    <label>Weight (kg)</label>
+    <precision>18</precision>
+    <scale>3</scale>
+    <type>Number</type>
+</CustomField>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Reconciliation__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>Parent reconciliation that produced this product.</description>
+    <label>Reconciliation</label>
+    <referenceTo>SupplierReconciliation__c</referenceTo>
+    <relationshipLabel>Products</relationshipLabel>
+    <relationshipName>Products</relationshipName>
+    <required>false</required>
+    <type>Lookup</type>
+</CustomField>

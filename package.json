@@ -1,0 +1,18 @@
+{
+  "name": "xlsx-schema-reconciliation",
+  "private": true,
+  "version": "1.0.0",
+  "description": "AI interprets a supplier XLSX schema; Salesforce applies the mapping to bulk-create product records.",
+  "scripts": {
+    "test": "npm run test:unit",
+    "test:unit": "sfdx-lwc-jest",
+    "test:unit:coverage": "sfdx-lwc-jest --coverage",
+    "lint": "eslint force-app/main/default/lwc"
+  },
+  "devDependencies": {
+    "@lwc/eslint-plugin-lwc": "^3.1.0",
+    "@salesforce/eslint-config-lwc": "^4.0.0",
+    "@salesforce/sfdx-lwc-jest": "^7.0.2",
+    "eslint": "^9.29.0"
+  }
+}

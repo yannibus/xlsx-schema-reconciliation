@@ -1,0 +1,14 @@
+.dropzone {
+  border: 2px dashed #c9c9c9;
+  border-radius: 0.5rem;
+  padding: 2rem;
+  text-align: center;
+  transition: all 0.2s ease;
+}
+.dropzone.over {
+  border-color: #0070d2;
+  background-color: #f4f6f9;
+}
+.dropzone input[type="file"] {
+  margin-top: 0.5rem;
+}
