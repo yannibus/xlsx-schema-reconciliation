@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomApplication xmlns="http://soap.sforce.com/2006/04/metadata">
+    <brand>
+        <headerColor>#0B5CAB</headerColor>
+        <shouldOverrideOrgTheme>false</shouldOverrideOrgTheme>
+    </brand>
+    <description>Schema-driven supplier catalog reconciliation, powered by Agentforce.</description>
+    <formFactors>Large</formFactors>
+    <isNavAutoTempTabsDisabled>false</isNavAutoTempTabsDisabled>
+    <isNavPersonalizationDisabled>false</isNavPersonalizationDisabled>
+    <isNavTabPersistenceDisabled>false</isNavTabPersistenceDisabled>
+    <isOmniPinnedViewEnabled>false</isOmniPinnedViewEnabled>
+    <label>AgenticDoc</label>
+    <navType>Standard</navType>
+    <tabs>AgenticDoc_Reconciliation</tabs>
+    <tabs>SupplierReconciliation__c</tabs>
+    <tabs>Product__c</tabs>
+    <uiType>Lightning</uiType>
+</CustomApplication>

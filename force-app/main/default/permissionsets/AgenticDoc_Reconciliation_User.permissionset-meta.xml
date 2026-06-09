@@ -2,6 +2,10 @@
 <PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
     <description
   >Access to the Supplier Reconciliation pre-portal asset (isolated from XLS / PDF pipeline).</description>
+    <applicationVisibilities>
+        <application>AgenticDoc</application>
+        <visible>true</visible>
+    </applicationVisibilities>
     <hasActivationRequired>false</hasActivationRequired>
     <label>AgenticDoc Reconciliation User</label>
     <objectPermissions>
